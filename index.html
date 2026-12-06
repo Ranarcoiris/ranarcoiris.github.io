@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrés Vargas · Portfolio</title>
+<meta name="description" content="Andrés Felipe Vargas Cuadros, mechanical engineer and researcher in haptics and soft robotics at Universidad de los Andes.">
+<meta property="og:title" content="Andrés Felipe Vargas Cuadros · Haptics & Soft Robotics">
+<meta property="og:description" content="Wearable haptics, soft actuators, XR and robotics. Projects, publications and experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, precise, academic-professional; lots of white.
+   IDEA: an engineering datasheet: thin rules, generous margins, clear hierarchy.
+   PICTURE: a fine-line soft pneumatic finger bending, with its chambers and pressure lines.
+   COLOUR and TYPE: white ground, near-black ink, one blue accent; Inter Tight + Inter.
+   LAYOUT: single 1080px column, sections divided by hairlines, project entries as two-column rows. */
+:root{color-scheme:light;--bg:#fff;--ink:#111418;--soft:#5b6470;--line:#e7e9ec;--tint:#f6f7f9;--acc:#1f5eff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:#c9ced6;text-underline-offset:3px}
+a:hover{color:var(--acc);text-decoration-color:currentColor}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,20px)}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{font-family:"Inter Tight",sans-serif;font-weight:600;text-decoration:none;font-size:16px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--soft);font-size:14.5px;padding:10px 10px;border-radius:8px}
+nav a:hover{color:var(--ink);background:var(--tint)}
+.hero{padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,56px);letter-spacing:-.02em}
+.role{font-size:clamp(18px,2vw,21px);color:var(--soft);margin:14px 0 22px}
+.lead{max-width:58ch;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:15px}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.primary:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{border-color:var(--ink)}
+.meta{margin-top:22px;color:var(--soft);font-size:14.5px}
+.art svg{width:100%;height:auto;display:block}
+.pin{position:relative}
+@media (min-width:861px) and (min-height:680px){.pin{height:calc(100vh + 60vh)}.hero{position:sticky;top:61px;min-height:calc(100vh - 61px);display:flex;align-items:center}.hero>.wrap{width:100%}}
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:26px 0 24px;padding-inline-end:16px}
+.stat b{display:block;font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,38px);line-height:1}
+.stat span{display:block;color:var(--soft);font-size:14px;margin-top:8px}
+section{padding:clamp(56px,8vw,96px) 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.sh{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.sh>h2{font-size:clamp(26px,3vw,32px);letter-spacing:-.01em}
+.sh>h2 small{display:block;font:400 15px/1.5 Inter,sans-serif;color:var(--soft);margin-top:10px;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--tint)}
+.proj{display:grid;gap:0}
+.p{padding:28px 0;border-top:1px solid var(--line)}
+.p:first-child{border-top:0;padding-top:0}
+.p h3{font-size:21px;margin-bottom:6px}
+.p .when{color:var(--soft);font-size:14px;margin-bottom:12px}
+.p p{margin:0 0 10px;max-width:68ch}
+.p ul{margin:0 0 12px;padding-left:18px;max-width:68ch}
+.p li{margin:4px 0}
+.res{display:flex;flex-wrap:wrap;gap:10px 26px;margin:14px 0 4px;padding:14px 18px;background:var(--tint);border-radius:12px}
+.res div b{display:block;font-family:"Inter Tight",sans-serif;font-size:22px;line-height:1.1}
+.res div span{font-size:13px;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;font-weight:500}
+.links a{color:var(--acc);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:16px 0 6px}
+.media img,.media video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--tint);display:block}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0;padding-top:0}
+.tl h3{font-size:18px}
+.tl .org{color:var(--soft);font-size:15px}
+.tl .d{color:var(--soft);font-size:14px;white-space:nowrap;text-align:right}
+.tl p{grid-column:1/-1;margin:6px 0 0;max-width:70ch}
+.pubs{list-style:none;margin:0;padding:0;counter-reset:p}
+.pubs li{padding:16px 0;border-top:1px solid var(--line)}
+.pubs li:first-child{border-top:0;padding-top:0}
+.pubs i{font-style:normal;font-weight:500}
+.pubs .v{display:block;color:var(--soft);font-size:14.5px;margin-top:4px}
+.tag{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:999px;background:#eaf0ff;color:#1747c8;margin-left:6px;vertical-align:1px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.skills h3{font-size:16px;margin-bottom:10px}
+.contact{text-align:left}
+.contact h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.02em;max-width:18ch}
+.contact p{color:var(--soft);max-width:56ch;margin:16px 0 26px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fade{animation:up .7s ease both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{animation:none}}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .art{order:-1;max-width:420px}
+  .sh{grid-template-columns:minmax(0,1fr)}
+  .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skills{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  nav{display:none}
+  .tl li{grid-template-columns:minmax(0,1fr)}
+  .tl .d{text-align:left}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Andrés Vargas</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="pin" id="pin">
+<div class="hero" id="hero">
+  <div class="wrap">
+    <div class="fade">
+      <h1>Andrés Felipe Vargas Cuadros</h1>
+      <p class="role">Mechanical Engineer · Haptics &amp; Soft Robotics Researcher</p>
+      <p class="lead">I design wearable haptic devices and soft, pressure-driven actuators that make physical interaction between people and machines safer and more intuitive, from FEM simulation to fabricated, tested prototypes.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/andres-felipe-vargas-cuadros-935538212" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Ranarcoiris" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="meta">M.Sc. candidate, Universidad de los Andes · Bogotá, Colombia</p>
+    </div>
+    <div class="art" aria-label="Animated soft pneumatic finger that inflates and bends as you scroll" role="img">
+      <svg viewBox="0 0 440 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8ff"/><stop offset="1" stop-color="#f7f9fc"/></linearGradient>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#eef0f3" stroke-width="1"/></pattern>
+        </defs>
+        <rect width="440" height="360" rx="20" fill="url(#grid)"/>
+        <path id="ghost" stroke="#c9ced6" stroke-width="1.2" stroke-dasharray="4 5"/>
+        <path id="body" fill="url(#g)" stroke="#111418" stroke-width="1.6"/>
+        <path id="chan" stroke="#1f5eff" stroke-width="1.3" stroke-dasharray="2 6"/>
+        <rect x="52" y="78" width="100" height="56" rx="8" fill="#fff" stroke="#111418" stroke-width="1.5"/>
+        <path d="M68 106h68" stroke="#c9ced6" stroke-width="1.5"/>
+        <path d="M96 78V40H40" stroke="#111418" stroke-width="1.4"/>
+        <circle cx="40" cy="40" r="4" fill="#1f5eff"/>
+        <g font-family="Inter,sans-serif" font-size="11.5" fill="#5b6470">
+          <text x="34" y="26">Pneumatic pump</text>
+          <text x="34" y="300">Bend angle</text>
+          <text id="ang" x="34" y="326" font-size="22" fill="#111418" font-family="Inter Tight,Inter,sans-serif">0°</text>
+        </g>
+        <rect x="34" y="336" width="120" height="4" rx="2" fill="#eef0f3"/>
+        <rect id="bar" x="34" y="336" width="0" height="4" rx="2" fill="#1f5eff"/>
+      </svg>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>18</b><span>medical students in haptic device validation</span></div>
+    <div class="stat"><b>80%</b><span>directional cue recognition</span></div>
+    <div class="stat"><b>Top 100</b><span>LatAm startups, Jump Chile</span></div>
+    <div class="stat"><b>IEEE</b><span>peer-reviewed paper, SAMYRAD 2026</span></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap sh">
+    <h2>About</h2>
+    <div>
+      <p style="margin-top:0;max-width:66ch">I am a mechanical engineer and M.Sc. candidate at Universidad de los Andes (full-tuition merit fellowship, expected December 2026). My research sits where mechanics, electronics and computation meet: wearable haptics for surgical skill training, soft robotic grippers simulated with finite elements, and XR interfaces that connect people, robots and machine-learning models.</p>
+      <p style="max-width:66ch">I enjoy taking an idea all the way through: modeling it, characterizing the materials, building the hardware, writing the software, and testing it with real users.</p>
+      <h3 style="font-size:16px;margin:28px 0 12px">Research interests</h3>
+      <ul class="chips">
+        <li>Soft robotics</li><li>Haptic feedback &amp; tactile interaction</li><li>Deformable-body simulation (FEM)</li><li>Human–robot interaction</li><li>Soft &amp; microfluidic actuation</li><li>Rapid prototyping</li><li>Robot learning</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap sh">
+    <h2>Selected projects<small>Research and engineering work, most recent first.</small></h2>
+    <div class="proj">
+
+      <article class="p">
+        <h3>Wearable Haptic System for Surgical Suture Training</h3>
+        <div class="when">2025 – present · Universidad de los Andes &amp; Fundación Santa Fe de Bogotá · M.Sc. thesis</div>
+        <p>A wearable device that gives surgical trainees personalized corrective feedback through touch, to shorten the suture learning curve and enable autonomous practice.</p>
+        <ul>
+          <li>Designed and fabricated a wristband of compliant silicone structures with distributed vibrotactile actuators and embedded electronics.</li>
+          <li>Architected the full pipeline: motion tracking, computer vision, decision-making and haptic feedback delivery.</li>
+          <li>Used marker-based tracking of instrument-to-target geometry to decide which corrective cues to render.</li>
+        </ul>
+        <div class="res">
+          <div><b>18</b><span>medical students tested</span></div>
+          <div><b>80%</b><span>overall cue recognition</span></div>
+          <div><b>83.3%</b><span>lateral accuracy after calibration</span></div>
+          <div><b>0</b><span>reports of skin irritation</span></div>
+        </div>
+        <!-- MEDIA: add photos/videos here, e.g. <div class="media"><img src="assets/haptic-1.jpg" alt="Haptic wristband prototype"></div> -->
+        <div class="links"><a href="https://robiolab.co/en/projects/surgical_haptic_wristband/" target="_blank" rel="noopener">Project page →</a></div>
+      </article>
+
+      <article class="p">
+        <h3>Soft Robotics &amp; Pressure-Driven Actuation</h3>
+        <div class="when">2025 – present · Universidad de los Andes · M.Sc. research</div>
+        <ul>
+          <li>Simulated pressure-actuated soft bodies in the SOFA Framework using finite-element methods.</li>
+          <li>Turned simulation results into soft robotic grippers made from pre-characterized elastomers, keeping FEA and fabrication consistent.</li>
+          <li>Built a soft vibrotactile assistive prototype for spatial perception of visually impaired people, selected among the Top 100 startups in Latin America (Jump Chile) with funding approval.</li>
+          <li>Now extending the work to microfluidic architectures for independently controlled soft actuators aimed at compact, adaptive prosthetics.</li>
+        </ul>
+        <div class="links">
+          <a href="https://robiolab.co/en/blog/soft_robotics/" target="_blank" rel="noopener">Robiolab blog →</a>
+          <a href="https://mecanica.uniandes.edu.co/es/pasos-seguros-entre-los-100-mejores-de-latinoamerica-en-jump-chile" target="_blank" rel="noopener">Uniandes feature →</a>
+        </div>
+      </article>
+
+      <article class="p">
+        <h3>CAD, 3D Printing &amp; Hardware for Soft Robotics</h3>
+        <div class="when">2025 – present · Universidad de los Andes</div>
+        <ul>
+          <li>Fabricated compliant actuators and grippers with multi-material 3D printing and vacuum-degassed silicone elastomers (Shore A).</li>
+          <li>Integrated embedded actuation circuits and PWM control hardware with solenoids.</li>
+          <li>Characterized elastomer mechanical properties to guide each hardware iteration.</li>
+        </ul>
+      </article>
+
+      <article class="p">
+        <h3>Symbiosis Between XR, Robots, Humans and Machine Learning</h3>
+        <div class="when">2023 – 2024 · Universidad de los Andes · B.Sc. thesis</div>
+        <ul>
+          <li>Built a mixed-reality application for Meta Quest 3 in Unreal Engine 5 that links virtual and physical environments.</li>
+          <li>Designed a neural-network component and used Google's MediaPipe for human motion analysis.</li>
+        </ul>
+        <div class="links">
+          <a href="https://robiolab.co/en/projects/xr_robot_arm/" target="_blank" rel="noopener">Interactive demo &amp; project →</a>
+          <a href="https://hdl.handle.net/1992/74929" target="_blank" rel="noopener">Thesis →</a>
+        </div>
+      </article>
+
+      <article class="p">
+        <h3>Mixed Reality for Urban Crop Weed Detection <span class="tag">Awarded</span></h3>
+        <div class="when">Feb – Mar 2024 · Makeathon, Gran Canaria, Spain</div>
+        <p>Led the development of a Meta Quest 3 app that identifies weeds in urban crops, including stakeholder and requirements analysis. Endorsed by the Technical University of Munich and Universidad de los Andes.</p>
+      </article>
+
+      <article class="p">
+        <h3>Tilt-Rotor VTOL UAV Prototype</h3>
+        <div class="when">Sept 2026 – present · Defence-sector client, Norway · Team of 3</div>
+        <ul>
+          <li>Built and test-flew an ArduPilot-based tri-tiltrotor fixed-wing VTOL from a simulation-stage design: 3D-printed and carbon-fiber airframe, avionics, power and flight-control tuning.</li>
+          <li>Led design, fabrication, embedded programming and teleoperation of the autonomous docking station.</li>
+          <li>Wrote the bill of materials, assembly manual, quality checks and first outdoor flight test script; managed safety and regulatory approvals.</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap sh">
+    <h2>Publications &amp; talks</h2>
+    <ol class="pubs">
+      <li><i>Haptic Models Protocol with AI: Transforming Learning and Surgery</i> <span class="tag">IEEE</span>
+        <span class="v">A. F. Vargas Cuadros et al. · Proc. IEEE Int. Conf. on Systems, Automation, and Medical Robotics (SAMYRAD 2026), Seville, Spain. Peer-reviewed, accepted for IEEE Xplore.</span></li>
+      <li><i>Haptic Models Protocol with AI: Transforming Learning and Surgery</i>
+        <span class="v">Surgeons &amp; Engineers: A Dialogue on Surgical Simulation, American College of Surgeons, Chicago, 2026.</span></li>
+      <li><i>Invited speaker</i>
+        <span class="v">XIII Joint Researchers Meeting UniAndes–FSFB on Health and Translational Medicine, September 2026.</span></li>
+      <li><i>Haptic and Intelligent Systems for Surgical Skill Training</i>
+        <span class="v">Annual Engineering Research Symposium, Universidad de los Andes, Bogotá, 2025.</span></li>
+      <li><i>Symbiosis Between XR, Robots, Humans and Machine Learning</i>
+        <span class="v">B.Sc. thesis, Universidad de los Andes, 2024 · <a href="https://hdl.handle.net/1992/74929" target="_blank" rel="noopener">hdl.handle.net/1992/74929</a></span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap sh">
+    <h2>Experience &amp; education</h2>
+    <div>
+      <ul class="tl">
+        <li><div><h3>Mechatronic Engineer, VTOL UAV prototype</h3><div class="org">Defence-sector client, Norway</div></div><div class="d">Sept 2026 – present</div></li>
+        <li><div><h3>Teaching Assistant</h3><div class="org">Universidad de los Andes</div></div><div class="d">2025 – present</div>
+          <p>Lead a project-based undergraduate course building a robotic R.O.V.E.R for the ASME competition, mentoring teams in embedded systems, sensing, electronics and IoT.</p></li>
+        <li><div><h3>M.Sc. in Mechanical Engineering</h3><div class="org">Universidad de los Andes · Full-tuition merit fellowship and research assistantship</div></div><div class="d">2025 – Dec 2026</div></li>
+        <li><div><h3>Junior Data Analyst</h3><div class="org">Management Solutions · Colombia, Spain, Portugal</div></div><div class="d">Jun 2024 – Feb 2025</div>
+          <p>Built Python/SQL automation workflows and ETL pipelines on AWS for banking-sector projects.</p></li>
+        <li><div><h3>Industrial Automation</h3><div class="org">Mosca LABs, Colombia</div></div><div class="d">Mar – Jul 2024</div>
+          <p>Electronics, embedded systems, sensing and automation projects.</p></li>
+        <li><div><h3>B.Sc. in Mechanical Engineering</h3><div class="org">Universidad de los Andes</div></div><div class="d">2020 – 2024</div></li>
+        <li><div><h3>Specializations</h3><div class="org">Self-Driving Cars, University of Toronto (Coursera) · Data Analyst, Google/Meta (Coursera)</div></div><div class="d">2022 – 2024</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap sh">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Simulation &amp; modeling</h3><ul class="chips"><li>SOFA Framework</li><li>FEM of deformable bodies</li><li>CAD</li><li>Unreal Engine 5</li><li>Unity</li><li>XR</li><li>Blender</li></ul></div>
+      <div><h3>Robotics &amp; hardware</h3><ul class="chips"><li>3D printing</li><li>Silicone molding</li><li>Soft &amp; fluidic actuators</li><li>Vibrotactile haptics</li><li>ESP32</li><li>IoT</li><li>ArduPilot</li><li>Experimental characterization</li></ul></div>
+      <div><h3>Programming &amp; AI</h3><ul class="chips"><li>Python</li><li>C++</li><li>JavaScript</li><li>SQL</li><li>Machine learning</li><li>Computer vision</li><li>MediaPipe</li></ul></div>
+      <div><h3>Data &amp; languages</h3><ul class="chips"><li>AWS (Glue, Athena, S3)</li><li>MySQL</li><li>Power BI</li><li>Spanish (native)</li><li>English (professional)</li><li>German (basic)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's build something that people can feel.</h2>
+    <p>I'm open to research collaborations, Ph.D. opportunities and engineering roles in haptics, soft robotics and human–robot interaction.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:af.vargasc1@uniandes.edu.co">af.vargasc1@uniandes.edu.co</a>
+      <a class="btn" href="https://www.linkedin.com/in/andres-felipe-vargas-cuadros-935538212" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Ranarcoiris" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Andrés Felipe Vargas Cuadros</span><span>Bogotá, Colombia</span></div>
+</footer>
+<script>
+{
+  const NS = 7, L = 236, X0 = 152, Y0 = 102, H1 = 11, H2 = 9, TMAX = 1.95;
+  const $ = id => document.getElementById(id);
+  const body = $('body'), chan = $('chan'), ghost = $('ghost'), ang = $('ang'), bar = $('bar');
+  const pin = $('pin'), hero = $('hero');
+  const f = n => n.toFixed(1);
+  // centerline of a constant-curvature bend, curling downward
+  const pt = (s, k) => {
+    const phi = k * s;
+    const x = k < 1e-4 ? s : Math.sin(phi) / k;
+    const y = k < 1e-4 ? 0 : (1 - Math.cos(phi)) / k;
+    return { x: X0 + x, y: Y0 + y, nx: Math.sin(phi), ny: -Math.cos(phi) }; // n = outer (top) normal
+  };
+  const shape = p => {
+    const k = (TMAX * p) / L, ch = 6 + 15 * p, N = 140, top = [], bot = [], mid = [];
+    for (let i = 0; i <= N; i++) {
+      const s = (L * i) / N, c = pt(s, k);
+      // chambers sit between s=10 and s=L-12 on the outer side
+      const u = (s - 10) / ((L - 22) / NS);
+      let bump = 0;
+      if (u > 0 && u < NS) { const fr = u - Math.floor(u); bump = fr > 0.12 && fr < 0.88 ? ch * Math.pow(Math.sin(Math.PI * (fr - 0.12) / 0.76), 0.55) : 0; }
+      const ht = H2 + bump;
+      top.push(`${f(c.x + c.nx * ht)} ${f(c.y + c.ny * ht)}`);
+      bot.push(`${f(c.x - c.nx * H1)} ${f(c.y - c.ny * H1)}`);
+      mid.push(`${f(c.x)} ${f(c.y)}`);
+    }
+    const e = pt(L, k), r = (H1 + H2) / 2;
+    return {
+      d: `M${top.join('L')} A${r} ${r} 0 0 1 ${bot[N]} L${bot.reverse().join('L')}Z`,
+      m: `M${mid.slice(0, N - 4).join('L')}`
+    };
+  };
+  ghost.setAttribute('d', shape(0).d);
+  const pinned = () => matchMedia('(min-width:861px) and (min-height:680px)').matches;
+  let last = -1, queued = false;
+  const draw = () => {
+    queued = false;
+    let p;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) p = 0.75;
+    else {
+      const range = pinned() ? Math.max(1, pin.offsetHeight - hero.offsetHeight) : innerHeight * 0.7;
+      p = Math.min(1, Math.max(0, scrollY / range));
+      p = 1 - p * p * (3 - 2 * p); // bent at the top, straightens while scrolling down
+    }
+    if (Math.abs(p - last) < 0.002) return;
+    last = p;
+    const s = shape(p);
+    body.setAttribute('d', s.d);
+    chan.setAttribute('d', s.m);
+    ang.textContent = Math.round((TMAX * p * 180) / Math.PI) + '°';
+    bar.setAttribute('width', f(120 * p));
+  };
+  const req = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', () => { last = -1; req(); });
+  draw();
+}
+</script>
+</body>
+</html>
